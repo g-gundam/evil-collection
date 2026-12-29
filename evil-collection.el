@@ -280,6 +280,7 @@ Used as a fallback when no explicit delay is specified for a mode in
     info
     ivy
     js2-mode
+    kremvax
     ,@(when (>= emacs-major-version 30) '(kmacro))
     leetcode
     lispy
