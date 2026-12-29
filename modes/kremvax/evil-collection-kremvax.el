@@ -3,7 +3,6 @@
 (require 'evil-collection)
 (require 'kremvax nil t)
 
-;; modes
 (defvar kremvax-browse-mode-map)
 
 (defconst evil-collection-kremvax-maps
@@ -33,6 +32,43 @@
    'refresh-all #'kremvax-sync-details
    'action      #'kremvax-groups-open)
 
+  ;; kremvax-replies-mode
+  (evil-set-initial-state 'kremvax-replies-mode 'normal)
+  (evil-collection-define-key 'normal 'kremvax-replies-mode-map
+    "M" #'kremvax-mute-thread
+    "N" #'kremvax-replies-next
+    "P" #'kremvax-replies-previous
+    "m" #'kremvax-mute-author
+    "n" #'kremvax-replies-next-unread
+    "p" #'kremvax-replies-previous-unread
+    "q" #'kremvax-replies-quit
+    "t" #'kremvax-trust-author
+    "x" #'kremvax-distrust-author)
+  (evil-collection-bind
+   'kremvax-replies-mode-map
+   'refresh     #'kremvax-sync
+   'refresh-all #'kremvax-sync-details
+   'action      #'kremvax-replies-open)
+
+  ;; kremvax-likes-mode
+  (evil-set-initial-state 'kremvax-likes-mode 'normal)
+  (evil-collection-define-key 'normal 'kremvax-likes-mode-map
+    "L" #'kremvax-who-likes
+    "M" #'kremvax-mute-thread
+    "N" #'kremvax-likes-next
+    "P" #'kremvax-likes-previous
+    "m" #'kremvax-mute-author
+    "n" #'kremvax-likes-next-new
+    "p" #'kremvax-likes-previous-new
+    "q" #'kremvax-likes-quit
+    "t" #'kremvax-trust-author
+    "x" #'kremvax-distrust-author)
+  (evil-collection-bind
+   'kremvax-likes-mode-map
+   'refresh     #'kremvax-sync
+   'refresh-all #'kremvax-sync-details
+   'action      #'kremvax-likes-open)
+
   ;; kremvax-browse-mode
   (evil-set-initial-state 'kremvax-browse-mode 'normal)
   (evil-collection-define-key 'normal 'kremvax-browse-mode-map
@@ -49,7 +85,7 @@
   ;; kremvax-threads-mode
   (evil-set-initial-state 'kremvax-threads-mode 'normal)
   (evil-collection-define-key 'normal 'kremvax-threads-mode-map
-    "=" #'kremvax-reading-mode  ; INFO originally "/"
+    "=" #'kremvax-reading-mode          ; INFO originally "/"
     "a" #'kremvax-post
     "m" #'kremvax-mute-author
     "M" #'kremvax-mute-thread
@@ -66,6 +102,70 @@
    'refresh     #'kremvax-sync
    'refresh-all #'kremvax-sync-details
    'action      #'kremvax-threads-open)
+
+  ;; kremvax-thread-mode
+  (evil-set-initial-state 'kremvax-thread-mode 'normal)
+  (evil-collection-define-key 'normal 'kremvax-thread-mode-map
+    "A" #'kremvax-thread-toggle-all
+    "C" #'kremvax-delete-post
+    "F" #'kremvax-reply-with-quote
+    "L" #'kremvax-who-likes
+    "M" #'kremvax-mute-thread
+    "N" #'kremvax-thread-next-post
+    "P" #'kremvax-thread-previous-post
+    "R" #'kremvax-reply-with-quote
+    "S" #'kremvax-scan-group
+    "T" #'kremvax-thread-toggle-tree
+    "W" #'kremvax-thread-copy-npub
+    "^" #'kremvax-thread-parent
+    "a" #'kremvax-thread-post
+    "f" #'kremvax-thread-reply
+    "+" #'kremvax-like-post             ; INFO: originally "l"
+    "m" #'kremvax-mute-author
+    "n" #'kremvax-thread-next-new
+    "p" #'kremvax-thread-previous-new
+    "r" #'kremvax-reply
+    "t" #'kremvax-trust-author
+    "w" #'kremvax-thread-copy-id
+    "x" #'kremvax-distrust-author
+    )
+  (evil-collection-bind
+   'kremvax-thread-mode-map
+   'refresh     #'kremvax-sync
+   'refresh-all #'kremvax-sync-details
+   'action      #'kremvax-thread-toggle)
+
+  ;; kremvax-post-mode
+  (evil-set-initial-state 'kremvax-post-mode 'normal)
+  (evil-collection-define-key 'normal 'kremvax-post-mode-map
+    "A" #'kremvax-thread-toggle-all
+    "C" #'kremvax-delete-post
+    "F" #'kremvax-reply-with-quote
+    "L" #'kremvax-who-likes
+    "M" #'kremvax-mute-thread
+    "N" #'kremvax-thread-next-post
+    "P" #'kremvax-thread-previous-post
+    "R" #'kremvax-reply-with-quote
+    "S" #'kremvax-scan-group
+    "T" #'kremvax-thread-toggle-tree
+    "W" #'kremvax-thread-copy-npub
+    "^" #'kremvax-thread-parent
+    "a" #'kremvax-post
+    "f" #'kremvax-reply
+    "+" #'kremvax-like-post
+    "m" #'kremvax-mute-author
+    "n" #'kremvax-thread-next-new
+    "p" #'kremvax-thread-previous-new
+    "q" #'kremvax-thread-quit
+    "r" #'kremvax-reply
+    "t" #'kremvax-trust-author
+    "w" #'kremvax-thread-copy-id
+    "x" #'kremvax-distrust-author)
+  (evil-collection-bind
+   'kremvax-post-mode-map
+   'refresh     #'kremvax-sync
+   'refresh-all #'kremvax-sync-details
+   'action      #'kremvax-thread-toggle)
 
   ;; kremvax-people-mode
   (evil-set-initial-state 'kremvax-people-mode 'normal)
