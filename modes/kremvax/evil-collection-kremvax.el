@@ -1,7 +1,3 @@
-;; This buffer is for text that is not saved, and for Lisp evaluation.
-;; To create a file, visit it with ‘M-RET f f’ and enter text in its buffer.
-
-
 ;;; evil-collection-kremvax.el --- Evil bindings for kremvax -*- lexical-binding: t -*-
 
 (require 'evil-collection)
