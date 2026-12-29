@@ -152,7 +152,7 @@
     "^" #'kremvax-thread-parent
     "a" #'kremvax-post
     "f" #'kremvax-reply
-    "+" #'kremvax-like-post
+    "+" #'kremvax-like-post             ; INFO: originally "l"
     "m" #'kremvax-mute-author
     "n" #'kremvax-thread-next-new
     "p" #'kremvax-thread-previous-new
