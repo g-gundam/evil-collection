@@ -133,7 +133,8 @@
    'kremvax-thread-mode-map
    'refresh     #'kremvax-sync
    'refresh-all #'kremvax-sync-details
-   'action      #'kremvax-thread-toggle)
+   ;; 'action      #'kremvax-thread-toggle
+   )
 
   ;; kremvax-post-mode
   (evil-set-initial-state 'kremvax-post-mode 'normal)
