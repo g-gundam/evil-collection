@@ -51,7 +51,8 @@ When it's false, dispatch to `goto-address-at-point'."
   (interactive)
   (if kremvax--tree
       (kremvax-thread-toggle)
-    (goto-address-at-point event)))
+    (when (thing-at-point 'url)
+      (goto-address-at-point event))))
 
 ;;;###autoload
 (defun evil-collection-kremvax-setup ()
@@ -207,7 +208,7 @@ When it's false, dispatch to `goto-address-at-point'."
    'kremvax-post-mode-map
    'refresh     #'kremvax-sync
    'refresh-all #'kremvax-sync-details
-   'action      #'goto-address-at-point)
+   'action      #'evil-collection-kremvax-thread-return)
 
   ;; kremvax-people-mode
   (evil-set-initial-state 'kremvax-people-mode 'normal)
