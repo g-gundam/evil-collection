@@ -5,6 +5,7 @@
 
 (defconst evil-collection-kremvax-maps
   '(kremvax-browse-mode-map
+    ;; kremvax-compose-mode-map ; is omitted, because no bindings were added.
     kremvax-groups-mode-map
     kremvax-likes-mode-map
     kremvax-people-mode-map
@@ -13,6 +14,18 @@
     kremvax-thread-mode-map
     kremvax-threads-mode-map)
   "A list of mode maps used by kremvax")
+
+;; The RET key in kremvax-thread-mode buffers has to behave
+;; differently depending on whether it's displaying the
+;; thread as a tree or not.
+(defun evil-collection-kremvax-thread-return (&optional event)
+  "Handle action EVENT conditionally based on buffer state.
+When `kremvax--tree' is true, dispatch to `kremvax-thread-toggle'.
+When it's false, dispatch to `goto-address-at-point'."
+  (interactive)
+  (if kremvax--tree
+      (kremvax-thread-toggle)
+    (goto-address-at-point event)))
 
 (defun evil-collection-kremvax-setup ()
   "Set up `evil' bindings for `kremvax'."
@@ -135,7 +148,7 @@
    'kremvax-thread-mode-map
    'refresh     #'kremvax-sync
    'refresh-all #'kremvax-sync-details
-   'action      #'kremvax-thread-toggle)
+   'action      #'evil-collection-kremvax-thread-return)
 
   ;; kremvax-post-mode
   (evil-set-initial-state 'kremvax-post-mode 'normal)
