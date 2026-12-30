@@ -6,10 +6,14 @@
 (defvar kremvax-browse-mode-map)
 
 (defconst evil-collection-kremvax-maps
-  '(kremvax-groups-mode-map
-    kremvax-browse-mode-map
-    kremvax-threads-mode-map
-    kremvax-people-mode-map)
+  '(kremvax-browse-mode-map
+    kremvax-groups-mode-map
+    kremvax-likes-mode-map
+    kremvax-people-mode-map
+    kremvax-post-mode-map
+    kremvax-replies-mode-map
+    kremvax-thread-mode-map
+    kremvax-threads-mode-map)
   "A list of mode maps used by kremvax")
 
 (defun evil-collection-kremvax-setup ()
