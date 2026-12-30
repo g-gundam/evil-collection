@@ -167,7 +167,8 @@
    'kremvax-post-mode-map
    'refresh     #'kremvax-sync
    'refresh-all #'kremvax-sync-details
-   'action      #'kremvax-thread-toggle)
+   'action      #'goto-address-at-point
+   )
 
   ;; kremvax-people-mode
   (evil-set-initial-state 'kremvax-people-mode 'normal)
