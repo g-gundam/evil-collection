@@ -3,8 +3,6 @@
 (require 'evil-collection)
 (require 'kremvax nil t)
 
-(defvar kremvax-browse-mode-map)
-
 (defconst evil-collection-kremvax-maps
   '(kremvax-browse-mode-map
     kremvax-groups-mode-map
